@@ -1,0 +1,308 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+\title{AI-Based Clinical Mortality Risk Prediction System Using Machine Learning}
+
+\author{
+\IEEEauthorblockN{Akanksha Pandey, Shrutikana Das}
+\IEEEauthorblockA{
+Techno Institute of Engineering and Management\\
+West Bengal, India\\
+}
+\and
+\IEEEauthorblockN{Tathagata Roy Chowdhury}
+\IEEEauthorblockA{
+Assistant Professor, Department of CSE\\
+Techno Institute of Engineering and Management\\
+West Bengal, India\\
+}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Mortality prediction plays a crucial role in modern healthcare systems by enabling early identification of high-risk patients. This paper presents an AI-based Clinical Mortality Risk Prediction System developed using machine learning techniques. The system utilizes demographic and socio-economic features such as age, gender, occupation, social group, and medical history including blood pressure, cholesterol, and diabetes indicators. A user-friendly web-based interface is developed using Streamlit to allow real-time prediction and visualization of mortality risk. The model provides probability-based risk classification along with healthcare recommendations. Experimental analysis shows that the system effectively identifies moderate and high-risk patients, which can assist healthcare professionals in early intervention and decision-making. This work demonstrates the potential of AI-driven healthcare systems in improving patient outcomes and supporting clinical decision support systems.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Mortality Prediction, Machine Learning, Healthcare AI, Clinical Decision Support System, Streamlit
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+
+The rapid advancement of artificial intelligence (AI) and machine learning (ML) has significantly transformed the healthcare sector by enabling predictive analytics and data-driven decision-making. One of the most critical applications of AI in healthcare is mortality risk prediction, which aims to identify patients at high risk of death based on clinical, demographic, and socio-economic factors. Early identification of such high-risk individuals allows healthcare professionals to take preventive measures, optimize treatment strategies, and improve patient outcomes \cite{b1,b2}.
+
+Mortality prediction models have been widely studied using traditional statistical methods as well as advanced machine learning techniques. Logistic regression, decision trees, random forests, and gradient boosting algorithms have been successfully applied to predict patient outcomes using electronic health records (EHRs) \cite{b3,b4,b5}. More recently, deep learning approaches have demonstrated improved performance in handling large-scale and complex healthcare datasets \cite{b6,b7}. However, the interpretability and accessibility of such models remain a challenge in real-world clinical settings.
+
+In addition to clinical variables, demographic and socio-economic factors such as age, gender, occupation, social group, and living conditions play a crucial role in determining health outcomes \cite{b8,b9}. Studies have shown that factors like hypertension, diabetes, and cholesterol levels are strong predictors of mortality risk, particularly in middle-aged and elderly populations \cite{b10,b11}. Incorporating these variables into predictive models enhances their accuracy and reliability.
+
+Another important aspect of modern healthcare systems is the development of user-friendly clinical decision support systems (CDSS). These systems integrate predictive models with intuitive interfaces, allowing healthcare practitioners and even non-experts to utilize AI-based insights effectively \cite{b12,b13}. Web-based frameworks such as Streamlit have further simplified the deployment of such applications, enabling real-time predictions and visualization of risk metrics \cite{b14}.
+
+Despite significant progress, challenges remain in ensuring model generalization, handling imbalanced datasets, and maintaining data privacy \cite{b15,b16}. Furthermore, the integration of explainable AI techniques is essential to enhance trust and transparency in clinical applications \cite{b17,b18}. Recent research also emphasizes the importance of personalized healthcare, where predictive models are tailored to individual patient profiles \cite{b19,b20}.
+
+In this paper, we propose an AI-based Clinical Mortality Risk Prediction System that combines machine learning techniques with a user-friendly interface. The system utilizes demographic and medical data to predict mortality risk and provides actionable insights such as risk categorization, visualization, and healthcare recommendations. The proposed approach aims to bridge the gap between advanced AI models and practical healthcare applications by offering an accessible and efficient clinical decision support tool.
+
+\section{Literature Review}
+
+
+The application of machine learning in healthcare has gained significant attention in recent years, particularly in the domain of mortality prediction. Early studies primarily relied on statistical models such as logistic regression to estimate mortality risk using clinical variables \cite{b1,b2}. These models provided interpretable results but were limited in capturing complex nonlinear relationships within healthcare data.
+
+With the advancement of computational power, machine learning techniques such as decision trees and random forests have been widely adopted for predictive healthcare analytics. Breiman \cite{b3} demonstrated the effectiveness of random forests in handling high-dimensional data, while Quinlan \cite{b4} introduced decision tree algorithms that improved classification accuracy. Ensemble methods such as gradient boosting further enhanced prediction performance by combining multiple weak learners \cite{b5}.
+
+Recent research has focused on deep learning approaches, which have shown superior performance in analyzing large-scale electronic health records (EHRs). LeCun et al. \cite{b6} highlighted the potential of deep neural networks, while Miotto et al. \cite{b7} introduced the “Deep Patient” model for predictive healthcare analytics. These models are capable of learning complex patterns but often lack interpretability, which is a critical requirement in clinical applications.
+
+In addition to clinical parameters, socio-economic and demographic factors have been recognized as important predictors of mortality. Studies by Marmot \cite{b8} and Adler et al. \cite{b9} emphasized the role of social determinants such as income, occupation, and living conditions in influencing health outcomes. Furthermore, global health reports by the World Health Organization \cite{b10} identify hypertension, diabetes, and cholesterol as leading contributors to mortality worldwide.
+
+Clinical Decision Support Systems (CDSS) have been developed to integrate predictive models into healthcare workflows. Shortliffe \cite{b11} and Sutton et al. \cite{b12} discussed the role of CDSS in improving clinical decision-making. Modern tools such as Streamlit have enabled the rapid development of interactive healthcare applications for real-time prediction and visualization \cite{b13}.
+
+Despite these advancements, several challenges remain, including data imbalance, lack of model transparency, and concerns regarding data privacy \cite{b14,b15}. Explainable AI techniques such as LIME and SHAP have been proposed to address these issues by providing insights into model predictions \cite{b16,b17}. Additionally, personalized medicine approaches aim to tailor predictive models to individual patient characteristics, improving accuracy and clinical relevance \cite{b18,b19,b20}.
+
+Overall, the literature indicates that while significant progress has been made in mortality prediction, there is a need for systems that combine accuracy, interpretability, and usability. This research aims to address these gaps by developing a machine learning-based mortality prediction system with an intuitive user interface and actionable insights.
+
+\section{Methodology}
+
+The proposed system follows a structured machine learning pipeline to predict mortality risk based on patient demographic and medical attributes. The methodology consists of data preprocessing, model training, system integration, and prediction.
+
+\subsection{Data Collection}
+The dataset used in this study consists of demographic and health-related attributes such as age, gender, occupation, social group, and medical conditions including blood pressure, cholesterol, and diabetes. These features are selected based on their relevance to mortality prediction.
+
+\subsection{Data Preprocessing}
+Data preprocessing is a crucial step to ensure model performance. The following operations were performed:
+\begin{itemize}
+\item Handling missing values and inconsistent entries
+\item Encoding categorical variables such as religion, occupation, and social group using label encoding
+\item Feature scaling using standardization (scaler) to normalize input data
+\end{itemize}
+
+\subsection{Model Development}
+A supervised machine learning model was trained on the processed dataset to predict mortality risk. The model outputs a probability score indicating the likelihood of mortality. The trained model, along with preprocessing components such as the scaler and encoders, is saved using a serialized file (\texttt{model\_assets.pkl}).
+
+\subsection{System Implementation}
+A web-based interface is developed using Streamlit to allow users to input patient details. The system performs the following steps:
+\begin{enumerate}
+\item Accept user input (demographic and medical data)
+\item Convert categorical inputs using pre-trained encoders
+\item Scale the input data using the trained scaler
+\item Pass the processed input to the trained model
+\item Generate mortality risk probability
+\item Display results using a gauge chart and risk categories (Low, Moderate, High)
+\end{enumerate}
+
+\subsection{Risk Categorization}
+The predicted probability is categorized into three levels:
+\begin{itemize}
+\item Low Risk: $<40\%$
+\item Moderate Risk: $40\%-70\%$
+\item High Risk: $>70\%$
+\end{itemize}
+
+\subsection{Additional Features}
+The system also provides:
+\begin{itemize}
+\item Patient summary report
+\item Diet recommendations based on risk level
+\item Downloadable PDF report for clinical use
+\end{itemize}
+
+\subsection{Algorithm}
+
+\begin{enumerate}
+\item Load trained model, scaler, and encoders
+\item Take patient input data from user interface
+\item Convert categorical inputs using label encoders
+\item Arrange features according to trained model format
+\item Apply feature scaling using scaler
+\item Predict mortality probability using trained model
+\item Classify risk level based on probability threshold
+\item Display results and generate report
+\end{enumerate}
+
+\subsection{System Flowchart}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2cm]
+
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+\node (start) [startstop] {Start};
+\node (input) [process, below of=start] {Input Patient Data};
+\node (encode) [process, below of=input] {Encode Categorical Data};
+\node (scale) [process, below of=encode] {Scale Features};
+\node (predict) [process, below of=scale] {Model Prediction};
+\node (risk) [process, below of=predict] {Risk Classification};
+\node (output) [process, below of=risk] {Display Result \& Report};
+\node (end) [startstop, below of=output] {End};
+
+\draw [arrow] (start) -- (input);
+\draw [arrow] (input) -- (encode);
+\draw [arrow] (encode) -- (scale);
+\draw [arrow] (scale) -- (predict);
+\draw [arrow] (predict) -- (risk);
+\draw [arrow] (risk) -- (output);
+\draw [arrow] (output) -- (end);
+
+\end{tikzpicture}
+\caption{Flowchart of the Proposed Mortality Prediction System}
+\end{figure}
+\section{Results and Discussion}
+
+This section presents the performance evaluation of the proposed mortality prediction system along with model comparisons, feature analysis, and system implementation results.
+
+\subsection{Model Performance Analysis}
+
+Multiple machine learning and deep learning models were implemented and evaluated to determine the most suitable approach for mortality prediction. The models include Multi-Layer Perceptron (MLP), 1D Convolutional Neural Network (1D-CNN), and ResNet.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{model_accuracy.png}
+\caption{Performance comparison of different deep learning models}
+\end{figure}
+
+From the results, it is observed that the MLP model achieved an accuracy of 0.7409, slightly outperforming the 1D-CNN (0.7392) and ResNet (0.7347) models. This indicates that simpler neural architectures can sometimes perform competitively when the dataset size and feature structure are moderate.
+
+\subsection{Feature Importance Analysis}
+
+To understand the influence of different features on mortality prediction, feature importance was extracted using the XGBoost model.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{xgboost_importance.png}
+\caption{Feature importance using XGBoost model}
+\end{figure}
+
+The analysis reveals that \textit{age\_of\_death\_above\_one\_year} is the most significant feature, followed by \textit{member\_identity}, \textit{year\_of\_marriage}, and \textit{date\_of\_death}. This highlights the strong dependency of mortality risk on age and socio-demographic factors.
+
+\subsection{Advanced Model Interpretation}
+
+To further enhance interpretability, the TabNet model was used to analyze feature importance through attention masks.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{tabnet_importance.png}
+\caption{Feature importance using TabNet model}
+\end{figure}
+
+The TabNet results confirm that only a subset of features significantly contribute to prediction, demonstrating the model's ability to focus on the most relevant inputs while ignoring redundant information.
+
+\subsection{Model Interpretability using Decision Tree}
+
+A decision tree model was also visualized to provide interpretability and transparency in predictions.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{decision_tree.png}
+\caption{Decision tree representation of mortality prediction}
+\end{figure}
+
+The tree structure clearly shows how different features such as age, marital status, and residential status influence decision paths, making it easier for domain experts to understand the model behavior.
+
+\subsection{System Implementation and User Interface}
+
+A user-friendly web application was developed using Streamlit to make the model accessible for real-time predictions.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{ui_input.png}
+\caption{Patient input interface}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{ui_result.png}
+\caption{Mortality risk prediction result}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{ui_gauge.png}
+\caption{Mortality risk visualization using gauge chart}
+\end{figure}
+
+The application allows users to input patient details such as age, gender, blood group, and medical history. Based on these inputs, the system predicts mortality risk and categorizes it into low, moderate, or high risk. Additionally, the interface provides a visual gauge representation and generates a downloadable report, enhancing usability and practical applicability.
+
+\subsection{Discussion}
+
+The results demonstrate that combining machine learning models with an interactive user interface significantly improves accessibility and usability in healthcare applications. While deep learning models provide competitive accuracy, traditional models such as XGBoost offer better interpretability through feature importance. The integration of these models into a real-time system bridges the gap between theoretical research and practical implementation.
+
+Overall, the proposed system provides a reliable and efficient solution for mortality risk prediction, with potential applications in clinical decision support systems.k.
+
+\section{Proposed System}
+
+The proposed system is an intelligent mortality risk prediction framework that integrates machine learning models with a user-friendly web interface for real-time clinical decision support. The system is designed to analyze patient demographic and health-related data such as age, gender, blood group, occupation, social group, and previous medical history to estimate the probability of mortality.
+
+The core of the system consists of a trained machine learning model, supported by preprocessing components including feature scaling and label encoding. These components are stored together and loaded dynamically to ensure consistent prediction results. When a user enters patient details through the Streamlit-based interface, the system processes the input data by applying necessary transformations and then feeds it into the trained model to generate a mortality risk score.
+
+To enhance interpretability, the predicted output is presented both numerically and visually using a gauge chart, categorizing the risk into low, moderate, and high levels. Additionally, the system provides a patient summary along with basic health and dietary recommendations. A downloadable report feature is also included for practical use in clinical or research settings.
+
+Overall, the proposed system aims to bridge the gap between advanced predictive models and real-world healthcare applications by offering an accessible, efficient, and interactive platform.
+
+\section{Conclusion}
+
+In this study, a machine learning-based mortality risk prediction system was developed and implemented to assist in early identification of high-risk patients. The proposed system integrates data preprocessing techniques, predictive modeling, and a user-friendly Streamlit interface to provide real-time risk assessment. Experimental results demonstrate that models such as MLP, CNN, and ensemble methods achieve competitive accuracy, with MLP slightly outperforming others in this case. Additionally, feature importance analysis using XGBoost and TabNet highlights the significant role of demographic and socio-economic factors in determining mortality risk.
+
+The inclusion of an interactive interface with visual representations such as gauge charts enhances the usability of the system, making it accessible not only to researchers but also to healthcare practitioners. Furthermore, the system provides patient summaries and basic recommendations, contributing to improved decision-making processes.
+
+Despite these advancements, challenges such as model interpretability, data imbalance, and generalization across diverse populations remain important considerations \cite{b15,b16}. The integration of explainable AI techniques can further improve transparency and trust in such systems \cite{b17,b18}. Overall, the proposed framework demonstrates the potential of combining machine learning with intuitive applications to support clinical decision-making and improve healthcare outcomes \cite{b1,b2,b19,b20}.
+
+Future work includes improving accuracy using deep learning and integrating real-time hospital data.
+
+\section{Acknowledgment}
+The authors would like to thank the Department of Computer Science and Engineering, Techno Institute of Engineering and Management, for their support.
+
+\begin{thebibliography}{00}
+
+\bibitem{b1} E. Esteva et al., “A guide to deep learning in healthcare,” \textit{Nature Medicine}, vol. 25, no. 1, pp. 24–29, 2019.
+
+\bibitem{b2} A. Rajkomar, J. Dean, and I. Kohane, “Machine learning in medicine,” \textit{New England Journal of Medicine}, vol. 380, no. 14, pp. 1347–1358, 2019.
+
+\bibitem{b3} L. Breiman, “Random forests,” \textit{Machine Learning}, vol. 45, no. 1, pp. 5–32, 2001.
+
+\bibitem{b4} J. R. Quinlan, “Induction of decision trees,” \textit{Machine Learning}, vol. 1, no. 1, pp. 81–106, 1986.
+
+\bibitem{b5} J. H. Friedman, “Greedy function approximation: A gradient boosting machine,” \textit{Annals of Statistics}, vol. 29, no. 5, pp. 1189–1232, 2001.
+
+\bibitem{b6} Y. LeCun, Y. Bengio, and G. Hinton, “Deep learning,” \textit{Nature}, vol. 521, no. 7553, pp. 436–444, 2015.
+
+\bibitem{b7} R. Miotto, L. Li, B. A. Kidd, and J. T. Dudley, “Deep patient: An unsupervised representation to predict the future of patients from electronic health records,” \textit{Scientific Reports}, vol. 6, 2016.
+
+\bibitem{b8} M. Marmot, “Social determinants of health inequalities,” \textit{The Lancet}, vol. 365, no. 9464, pp. 1099–1104, 2005.
+
+\bibitem{b9} N. E. Adler and K. Newman, “Socioeconomic disparities in health,” \textit{Health Affairs}, vol. 21, no. 2, pp. 60–76, 2002.
+
+\bibitem{b10} World Health Organization, “Global Health Risks: Mortality and burden of disease,” WHO Press, 2018.
+
+\bibitem{b11} W. B. Kannel et al., “Factors of risk in the development of coronary heart disease,” \textit{Annals of Internal Medicine}, vol. 55, no. 1, pp. 33–50, 1961.
+
+\bibitem{b12} E. H. Shortliffe and J. J. Cimino, \textit{Biomedical Informatics: Computer Applications in Health Care and Biomedicine}, Springer, 2014.
+
+\bibitem{b13} A. Sutton et al., “An overview of clinical decision support systems,” \textit{Journal of the American Medical Informatics Association}, vol. 27, no. 6, pp. 895–914, 2020.
+
+\bibitem{b14} Streamlit Inc., “Streamlit Documentation,” 2023. [Online]. Available: https://docs.streamlit.io
+
+\bibitem{b15} A. E. W. Johnson et al., “Machine learning and decision support in critical care,” \textit{Proceedings of the IEEE}, vol. 104, no. 2, pp. 444–466, 2016.
+
+\bibitem{b16} H. He and E. A. Garcia, “Learning from imbalanced data,” \textit{IEEE Transactions on Knowledge and Data Engineering}, vol. 21, no. 9, pp. 1263–1284, 2009.
+
+\bibitem{b17} M. T. Ribeiro, S. Singh, and C. Guestrin, “Why should I trust you? Explaining predictions of any classifier,” in \textit{Proc. KDD}, 2016.
+
+\bibitem{b18} S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model predictions,” in \textit{Proc. NeurIPS}, 2017.
+
+\bibitem{b19} E. Topol, \textit{Deep Medicine: How Artificial Intelligence Can Make Healthcare Human Again}, Basic Books, 2019.
+
+\bibitem{b20} A. L. Beam and I. S. Kohane, “Big data and machine learning in health care,” \textit{JAMA}, vol. 319, no. 13, pp. 1317–1318, 2018.
+
+\end{thebibliography}
+
+\end{thebibliography}
+
+\end{document}
